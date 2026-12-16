@@ -24,6 +24,25 @@ Hysteresis controls when to switch between views. At 0.05, an eight-view boat wa
 
 The script handles a single strip of evenly spaced directions. It does not create missing views, handle walk cycles or require network access. The example uses its own artwork. You may remove the example directory when you are ready to use your own strip.
 
+## Calibrate a strip that starts at an angle
+
+If the vehicle seems to slide sideways, check the first view. The [free camper sample](https://sprite-ferry.gonzalodbruno.workers.dev/#sample) starts 35° clockwise from right. To test it locally in Godot 4.8, take just `Camper32.png` from the ZIP. Leave the separate animated turntable aside.
+
+1. Put the PNG on a Sprite2D with `heading_strip.gd`. Set **Hframes** to **32**, **Vframes** to **1** and leave **Region** off. Each cell should be 96 × 96 pixels.
+2. Set **First Heading Degrees** to **35** and enable **Clockwise**.
+3. Move **Heading Degrees** through the four values below. Check the headlights and the zero-based **Frame** number.
+
+| Heading Degrees | Headlights point | Frame |
+| ---: | --- | ---: |
+| 0 | Right | 29 |
+| 90 | Down | 5 |
+| 180 | Left | 13 |
+| 270 | Up | 21 |
+
+Each step covers 11.25°. Frame 29 points at 361.25°, just 1.25° past right. If right and left look correct but down and up are swapped on your own strip, reverse the **Clockwise** setting.
+
+The camper is for local evaluation only and has its own terms. You can also [preview your own OBJ and save one free frame](https://sprite-ferry.gonzalodbruno.workers.dev/). A single frame lets you check the silhouette. For steering, use a full strip from your renderer or the optional 8- or 32-view export in Sprite Ferry.
+
 ## How the sample was made
 
 A procedural harbor tug was rendered into a 1536 × 96 PNG with [Sprite Ferry](https://spriteferry.itch.io/sprite-ferry), a separate paid OBJ converter. Use any sprite exporter that produces a horizontal strip. The included scene and script work on their own.
