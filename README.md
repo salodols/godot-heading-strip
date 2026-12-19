@@ -10,6 +10,14 @@ Try **Right → Down → Left → Up** on the tug. The frames should be **0 → 
 
 For a car with 32 directions, each view spans 11.25°. Even a correctly aligned sprite can point up to 5.625° away from its movement when snapping to the nearest frame. The calculator includes a GDScript example for steering along the visible heading. The add-on itself leaves your velocity alone.
 
+### Does your character walk sideways or spin in place?
+
+Read the first row from left to right. If the character turns, the columns are directions and Heading Strip can use that row on its own. If the feet move while the character keeps facing the same way, the columns are animation frames. Use an `AnimatedSprite2D` with a separate animation for each direction.
+
+For example, a 512 × 512 sheet with eight columns and eight rows has 64 × 64 cells. In Godot, add the eight cells in the **third row** to one animation. At 8 FPS it should take one second to loop. Selecting the third *column* instead cycles through all the directions.
+
+[Try the free walk cycle checker and Buoy sample](https://sprite-ferry.gonzalodbruno.workers.dev/godot-walk-cycle). The PNG stays in your browser. The separate sample has its own license and works without this add-on. The page also identifies an optional affiliate link for rendering animated 3D models.
+
 ## Run the example
 
 Copy `addons/heading_strip` into a Godot 4.8 project. Open `addons/heading_strip/example/Preview.tscn` and press F6. Move the pointer or press the arrow keys to select a direction. Press Space to switch between manual control and automatic turning.
