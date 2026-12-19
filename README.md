@@ -2,6 +2,14 @@
 
 Turn a velocity or aim vector into the nearest frame of a one-row PNG. The included 16-view tugboat turns toward the pointer and holds its last direction when input stops. Try it without installing an editor plugin.
 
+## Check a strip before you import it
+
+[Open the direction calculator](https://sprite-ferry.gonzalodbruno.workers.dev/godot-direction-calculator) · [Download the offline ZIP](https://github.com/salodols/godot-heading-strip/releases/download/calculator-v1.0.0/Heading-Strip-Calculator.zip) · [Source](tools/heading-strip.html)
+
+Try **Right → Down → Left → Up** on the tug. The frames should be **0 → 4 → 8 → 12**. Open your own one-row PNG, check the suggested frame count and set the direction of frame 0. If right looks correct but up points down, change the frame order. Copy the settings as a reference for the Inspector. The calculator runs in the browser and keeps your image on your device.
+
+For a car with 32 directions, each view spans 11.25°. Even a correctly aligned sprite can point up to 5.625° away from its movement when snapping to the nearest frame. The calculator includes a GDScript example for steering along the visible heading. The add-on itself leaves your velocity alone.
+
 ## Run the example
 
 Copy `addons/heading_strip` into a Godot 4.8 project. Open `addons/heading_strip/example/Preview.tscn` and press F6. Move the pointer or press the arrow keys to select a direction. Press Space to switch between manual control and automatic turning.
