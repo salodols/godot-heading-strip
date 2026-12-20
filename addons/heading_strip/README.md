@@ -6,6 +6,14 @@ Turn a velocity or aim vector into the nearest frame of a one-row PNG. The inclu
 
 Copy `addons/heading_strip` into a Godot 4.8 project. Open `addons/heading_strip/example/Preview.tscn` and press F6. Move the pointer or press the arrow keys to select a direction. Press Space to switch between manual control and automatic turning.
 
+## Check a turn in the preview
+
+Press the down arrow. The 16-view tug points down at **90°** and shows **frame 04**. The frame number starts at zero, just like Frame in the Inspector.
+
+[Compare with the eight-view car in your browser](https://sprite-ferry.gonzalodbruno.workers.dev/godot-direction-calculator#coupe). The same turn uses **frame 02**. To repeat it in Godot, save a copy of the preview scene, replace the Tug texture with the free car strip, set Hframes to 8 and press F6. Right, down, left and up should give 0, 2, 4 and 6. If down and up are reversed, switch Clockwise.
+
+The car is a separate download with its own license. You can [try the pickup mission](https://harbour-recovery.gonzalodbruno.workers.dev/) to see the empty and loaded truck switch at the same angle. The full vehicle pack is optional.
+
 ## Use your own artwork
 
 1. Attach `heading_strip.gd` to an unrotated Sprite2D with no other script. Assign your PNG to Texture. Set Hframes to the number of views in the strip and Vframes to 1. Keep Region disabled. For pixel art, choose Nearest filtering.
