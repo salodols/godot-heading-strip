@@ -2,6 +2,8 @@
 
 Turn a velocity or aim vector into the nearest frame of a one-row PNG. The included 16-view tugboat turns toward the pointer and holds its last direction when input stops. Try it without installing an editor plugin.
 
+**[Download the runnable Godot project](https://github.com/salodols/godot-heading-strip/archive/refs/heads/main.zip)**. Unzip it, import `project.godot` in Godot 4.8 and press **F5**. Press the down arrow. You should see the tug pointing down, **Frame 04** and **90.00°**.
+
 ## Check a strip before you import it
 
 [Open the direction calculator](https://sprite-ferry.gonzalodbruno.workers.dev/godot-direction-calculator) · [Download the offline ZIP](https://github.com/salodols/godot-heading-strip/releases/download/calculator-v1.0.0/Heading-Strip-Calculator.zip) · [Source](tools/heading-strip.html)
@@ -20,7 +22,17 @@ For example, a 512 × 512 sheet with eight columns and eight rows has 64 × 64 c
 
 ## Run the example
 
-Copy `addons/heading_strip` into a Godot 4.8 project. Open `addons/heading_strip/example/Preview.tscn` and press F6. Move the pointer or press the arrow keys to select a direction. Press Space to switch between manual control and automatic turning.
+In an existing Godot 4.8 project, copy just `addons/heading_strip` if you haven't installed it yet. Open `addons/heading_strip/example/Preview.tscn` and press **F6**. Move the pointer or press the arrow keys to select a direction. Press Space to switch between manual control and automatic turning.
+
+The GitHub preview numbers frames from zero, just like the Inspector. The gold tick marks the direction of the visible sprite. The angle can differ slightly from where you point when the nearest view is a few degrees away.
+
+### Try the same turn with an eight-view car
+
+1. Download **Free-Coupe.zip** from [Harbour Recovery under Download demo](https://spriteferry.itch.io/harbour-recovery#demo). Unzip it and copy `coupe.png` into the project. The image has its own license in `START-HERE.txt`.
+2. Stop the GitHub preview, open `Preview.tscn` and select **Tug**. Drag the PNG onto **Texture**. Set **Hframes** to **8**, **Vframes** to **1** and **First Heading Degrees** to **0**. Keep **Clockwise** on and **Region** off.
+3. Press **F6**. Try right, down, left and up. The car should show frames **0, 2, 4 and 6**. Hold right and down together to check frame **1** at **45°**.
+
+The free car works in a finished game. For tighter turns, [my optional vehicle pack](https://spriteferry.itch.io/harbour-recovery) includes the car in 16 and 32 views, a tow truck and a playable pickup example.
 
 ## Use your own artwork
 
