@@ -44,7 +44,49 @@ The GitHub preview numbers frames from zero, just like the Inspector. The gold t
 2. Stop the GitHub preview, open `Preview.tscn` and select **Tug**. Drag the PNG onto **Texture**. Set **Hframes** to **8**, **Vframes** to **1** and **First Heading Degrees** to **0**. Keep **Clockwise** on and **Region** off.
 3. Press **F6**. Try right, down, left and up. The car should show frames **0, 2, 4 and 6**. Hold right and down together to check frame **1** at **45°**.
 
-The free car works in a finished game. For tighter turns, [my optional vehicle pack](https://spriteferry.itch.io/harbour-recovery) includes the car in 16 and 32 views, a tow truck and a playable pickup example.
+The free car works in a finished game.
+
+### Can I switch rows without changing direction?
+
+Yes. Use an `AtlasTexture` to show one row at a time. Leave **Vframes** at **1** and **Region** off on the Sprite2D itself. With four directions, frame **2** points left whether the truck is empty or carrying a car.
+
+<details>
+<summary>Try it with the arrow keys and Space in Godot 4.8</summary>
+
+1. Get **Tow-Truck-4.zip** from [Download demo on Harbour Recovery](https://spriteferry.itch.io/harbour-recovery#demo). Copy only `tow-truck.png` next to `project.godot`. The two-row PNG has its own license in `START-HERE.txt`.
+2. In a project with Heading Strip installed, create a **2D Scene** with a Node2D root. Attach the following script to that root, save the scene and press **F6**.
+
+```gdscript
+extends Node2D
+
+const Strip = preload("res://addons/heading_strip/heading_strip.gd")
+var truck := Strip.new()
+var row := AtlasTexture.new()
+var loaded := false
+
+func _ready() -> void:
+    row.atlas = preload("res://tow-truck.png")
+    row.region = Rect2(0, 0, 384, 96)
+    truck.texture = row
+    truck.hframes = 4
+    truck.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    truck.position = get_viewport_rect().size / 2.0
+    add_child(truck)
+
+func _process(_delta: float) -> void:
+    truck.face_vector(Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down"))
+
+func _input(event: InputEvent) -> void:
+    if event.is_action_pressed("ui_accept"):
+        loaded = not loaded
+        row.region = Rect2(0, 96 if loaded else 0, 384, 96)
+```
+
+3. Press **Left** and let go. Tap **Space** to load the car, then tap it again to unload. Try the same while facing up. If the whole sheet appears, check that the truck uses `row` as its texture.
+
+</details>
+
+The free truck covers the four cardinal directions. For diagonal turns, [my optional vehicle pack](https://spriteferry.itch.io/harbour-recovery) includes matching 8-, 16- and 32-view strips and a playable pickup example.
 
 ## Use your own artwork
 
