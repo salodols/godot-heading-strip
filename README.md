@@ -10,7 +10,19 @@ Turn a velocity or aim vector into the nearest frame of a one-row PNG. The inclu
 
 Try **Right → Down → Left → Up** on the tug. The frames should be **0 → 4 → 8 → 12**. Open your own one-row PNG, check the suggested frame count and set the direction of frame 0. If right looks correct but up points down, change the frame order. Copy the settings as a reference for the Inspector. The calculator runs in the browser and keeps your image on your device.
 
-For a car with 32 directions, each view spans 11.25°. Even a correctly aligned sprite can point up to 5.625° away from its movement when snapping to the nearest frame. The calculator includes a GDScript example for steering along the visible heading. The add-on itself leaves your velocity alone.
+### Will more directions help my car turn?
+
+[Try the car and tow truck in your browser](https://sprite-ferry.gonzalodbruno.workers.dev/godot-direction-calculator#coupe). The car starts at a **13°** steering angle. Compare the nearest sprite for the same turn.
+
+| Directions | Sprite faces | Difference from 13° |
+| ---: | ---: | ---: |
+| 8 | 0° | 13° |
+| 16 | 22.5° | 9.5° |
+| 32 | 11.25° | 1.75° |
+
+Choose **Load car**. The 16-view truck should stay on frame **01**. Choose **Down**, then **Unload**. The truck should stay on frame **04**. At 90° all three strips match exactly. If your sprite in Godot points up at 90°, check the starting direction and frame order before drawing more views.
+
+Each of the 32 directions covers 11.25°, so the sprite can still point up to 5.625° away from its movement. The calculator includes a GDScript example for steering along the visible heading. The add-on itself leaves your velocity alone.
 
 ### Does your character walk sideways or spin in place?
 
