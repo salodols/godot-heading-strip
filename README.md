@@ -12,6 +12,8 @@ Try **Right → Down → Left → Up** on the tug. The frames should be **0 → 
 
 ### Will more directions help my car turn?
 
+[Steer two trucks side by side](https://sprite-ferry.gonzalodbruno.workers.dev/godot-direction-calculator#truck). At **34°**, the four-view truck still points right. The 16-view truck already faces **45°**. Drag the slider to **90°** and both point down.
+
 [Try the car and tow truck in your browser](https://sprite-ferry.gonzalodbruno.workers.dev/godot-direction-calculator#coupe). The car starts at a **13°** steering angle. Compare the nearest sprite for the same turn.
 
 | Directions | Sprite faces | Difference from 13° |
@@ -50,8 +52,10 @@ The free car works in a finished game.
 
 Yes. Use an `AtlasTexture` to show one row at a time. Leave **Vframes** at **1** and **Region** off on the Sprite2D itself. With four directions, frame **2** points left whether the truck is empty or carrying a car.
 
+**[Download the free four-view truck project](https://sprite-ferry.gonzalodbruno.workers.dev/Truck-4-Godot.zip)**. Unzip it, import `project.godot` in Godot 4.8 and press **F5**. Press **Left**, then **Space**. Watch the wheels as the car appears on the truck. The frame stays at **2**. The project includes Heading Strip. Its PNG has a separate license in `ART-LICENCE.txt` and can be used in finished commercial games.
+
 <details>
-<summary>Try it with the arrow keys and Space in Godot 4.8</summary>
+<summary>Build the same row switch in your own scene</summary>
 
 1. Get **Tow-Truck-4.zip** from [Download demo on Harbour Recovery](https://spriteferry.itch.io/harbour-recovery#demo). Copy only `tow-truck.png` next to `project.godot`. The two-row PNG has its own license in `START-HERE.txt`.
 2. In a project with Heading Strip installed, create a **2D Scene** with a Node2D root. Attach the following script to that root, save the scene and press **F6**.
